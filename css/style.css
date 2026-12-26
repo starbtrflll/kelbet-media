@@ -1,21 +1,59 @@
 /* =========================================================
-   KELBET MEDIA: общий файл стилей для всех трёх страниц
+   KELBET MEDIA: общий файл стилей для всех страниц
+   Палитра и шрифты взяты из макета в Figma
    ========================================================= */
 
-/* 1. Палитра: меняйте цвета только здесь */
-:root {
-    --primary: #2b1a33;      /* шапка, подвал, заголовки */
-    --accent: #b0124c;       /* ссылки, рубрики */
-    --accent-light: #ffb3cb; /* акцент на тёмном фоне */
-    --background: #faf6f7;
-    --surface: #ffffff;
-    --text: #241d29;
-    --text-secondary: #5c5063;
-    --border: #e3d8de;
-    --radius: 8px;
+/* 1. Шрифты лежат в папке fonts и работают без интернета */
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/playfair-display-cyrillic-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* 2. Базовые правила */
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+
+/* 2. Цвета и размеры: меняйте только здесь */
+:root {
+    --burgundy: #5e1a2b;      /* фирменный бордовый */
+    --burgundy-dark: #3d0f1b; /* верхняя строка и подвал */
+    --wine: #8e1f3a;          /* рубрики и ссылки */
+    --rose: #e9c9cc;          /* акцент на бордовом фоне */
+    --ivory: #f7f3ee;         /* фон страницы */
+    --paper: #ffffff;         /* карточки */
+    --ink: #141012;           /* текст */
+    --grey: #655c60;          /* подписи и даты */
+    --line: #ddd2cc;
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Inter", Arial, sans-serif;
+    --radius: 6px;
+    --gap: 1.5rem;
+}
+
+/* 3. Базовые правила */
 * {
     box-sizing: border-box;
 }
@@ -26,98 +64,97 @@ html {
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--sans);
     font-size: 1rem;
-    line-height: 1.6;
-    color: var(--text);
-    background-color: var(--background);
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--ivory);
 }
 
 img {
     display: block;
-    max-width: 100%;
+    width: 100%;
     height: auto;
+    object-fit: cover;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote {
+    margin: 0;
 }
 
 h1, h2, h3 {
-    margin: 0 0 0.75rem;
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.2;
-    color: var(--primary);
+    font-family: var(--serif);
+    font-weight: 700;
+    line-height: 1.18;
     overflow-wrap: break-word;
+    text-wrap: balance;
 }
 
-h2 {
-    font-size: 1.75rem;   /* 28px */
-}
-
-h3 {
-    font-size: 1.25rem;   /* 20px */
-}
-
-p {
-    margin: 0 0 1rem;
+ul, ol {
+    padding: 0;
+    list-style: none;
 }
 
 a {
-    color: var(--accent);
+    color: var(--wine);
     text-underline-offset: 3px;
 }
 
-a:hover {
-    text-decoration-thickness: 2px;
-}
-
-/* Видимый фокус для навигации с клавиатуры */
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--wine);
     outline-offset: 3px;
 }
 
 .container {
     width: 100%;
-    max-width: 75rem;     /* 1200px */
+    max-width: 80rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
 }
 
-/* Ссылка «Перейти к содержанию» видна только при фокусе */
 .skip-link {
     position: absolute;
     left: 1rem;
     top: -5rem;
+    z-index: 5;
     padding: 0.5rem 1rem;
-    background-color: var(--surface);
-    z-index: 1;
+    background-color: var(--paper);
 }
 
 .skip-link:focus {
-    top: 1rem;
+    top: 0.5rem;
 }
 
-/* 3. Шапка и навигация (Flexbox) */
-.site-header {
-    color: #ffffff;
-    background-color: var(--primary);
+/* 4. Шапка */
+.topbar {
+    font-size: 0.8125rem;
+    color: var(--ivory);
+    background-color: var(--burgundy-dark);
 }
 
-.site-header .container {
+.topbar .container {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 2rem;
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem;
+    gap: 0.25rem 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.topbar a {
+    color: var(--rose);
 }
 
 .logo {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.25rem;   /* 36px */
-    font-weight: 700;
-    line-height: 1.1;
-    color: #ffffff;
+    padding: 1.25rem 1rem 1rem;
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 7.6vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--burgundy);
 }
 
 .logo a {
@@ -126,281 +163,902 @@ a:hover {
 }
 
 .site-nav {
+    background-color: var(--burgundy);
+}
+
+.site-nav .container {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    justify-content: center;
+    gap: 0 2.25rem;
 }
 
 .site-nav a {
-    padding: 0.4rem 0;
-    font-size: 1rem;
-    font-weight: 700;
+    padding: 0.75rem 0 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
     color: #ffffff;
     text-decoration: none;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-    border-bottom-color: var(--accent-light);
+    border-bottom-color: var(--rose);
 }
 
-.site-header :focus-visible,
-.site-footer :focus-visible {
-    outline-color: var(--accent-light);
+.topbar :focus-visible,
+.site-nav :focus-visible,
+.site-footer :focus-visible,
+.calendar :focus-visible {
+    outline-color: var(--rose);
 }
 
-/* 4. Общие элементы материалов */
-main.container {
-    padding-top: 2.5rem;
-    padding-bottom: 3.5rem;
-}
-
+/* 5. Повторяющиеся детали */
 .category {
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--wine);
 }
 
 .meta {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    color: var(--grey);
 }
 
-figure {
-    margin: 0 0 1.5rem;
-}
-
-figcaption {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;  /* 14px */
-    color: var(--text-secondary);
-}
-
-/* 5. Главная: главный материал и боковая колонка */
-.top-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-    margin-bottom: 3.5rem;
-}
-
-.featured img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius);
-}
-
-.featured h2 {
-    font-size: 2.25rem;   /* 36px */
-}
-
-.lead {
-    font-size: 1.125rem;
-}
-
-.sidebar {
-    padding: 1.5rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
-.sidebar h2 {
+.block-title {
+    padding-bottom: 0.625rem;
+    margin-bottom: 1rem;
     font-size: 1.5rem;
+    border-bottom: 2px solid var(--burgundy);
 }
 
-.sidebar ul {
-    margin: 0 0 1.5rem;
-    padding-left: 1.25rem;
+.section-title {
+    margin-bottom: 1.25rem;
+    font-size: 2rem;
 }
 
-.sidebar li {
+figcaption,
+.credit {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--grey);
+}
+
+.button {
+    display: inline-block;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: var(--burgundy);
+    border-radius: var(--radius);
+}
+
+.button:hover {
+    background-color: var(--wine);
+}
+
+/* Подписи к фотографиям внизу главной */
+.container.credit {
+    padding-bottom: 2rem;
+}
+
+/* 6. Первый экран: слева чтиво и реклама, в центре главное, справа новости */
+.front {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr) 18rem;
+    gap: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.lead-story {
+    position: relative;
+}
+
+.lead-story .cover {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--burgundy);
+}
+
+.lead-story .cover img {
+    height: 100%;
+    min-height: 27rem;
+}
+
+.lead-story .cover > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.875rem;
+    padding: 1.75rem 1.5rem;
+    color: #ffffff;
+}
+
+.lead-story h2 {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2rem, 2.7vw, 2.375rem);
+    line-height: 1.12;
+}
+
+.lead-story .category,
+.lead-story .meta {
+    color: var(--rose);
+}
+
+.lead-story .button {
+    align-self: flex-start;
+    color: var(--burgundy);
+    background-color: #ffffff;
+}
+
+.lead-story .button:hover {
+    background-color: var(--rose);
+}
+
+.duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    margin-top: var(--gap);
+}
+
+.duo img {
+    aspect-ratio: 3 / 2;
     margin-bottom: 0.75rem;
 }
 
-.sidebar > :last-child {
-    margin-bottom: 0;
+.duo h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.375rem;
 }
 
-/* 6. Сетка новостей (CSS Grid) и карточки */
+.duo h3 a,
+.rank a,
+.headlines a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.duo h3 a:hover,
+.rank a:hover,
+.headlines a:hover {
+    color: var(--wine);
+    text-decoration: underline;
+}
+
+/* Нумерованный список с крупными цифрами */
+.rank {
+    counter-reset: rank;
+}
+
+.rank li {
+    position: relative;
+    min-height: 3.25rem;
+    padding: 0 0 1rem 2.5rem;
+    margin-bottom: 1rem;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    counter-increment: rank;
+    border-bottom: 1px solid var(--line);
+}
+
+.rank li::before {
+    content: counter(rank);
+    position: absolute;
+    left: 0;
+    top: -0.375rem;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: #c08a94;
+}
+
+.headlines {
+    padding: 1.25rem;
+    background-color: var(--paper);
+    border-radius: var(--radius);
+}
+
+.headlines li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.75rem;
+    gap: 0.75rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.headlines li:first-child {
+    display: block;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.headlines li:last-child {
+    padding-bottom: 0;
+}
+
+.headlines li:first-child img {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 0.625rem;
+}
+
+.headlines li:not(:first-child) img {
+    aspect-ratio: 1;
+}
+
+.headlines h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+}
+
+/* 7. Рекламные места: всегда с подписью «Реклама» */
+.ad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    color: #ffffff;
+    background-color: var(--burgundy-dark);
+    border-radius: var(--radius);
+}
+
+.ad img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.ad::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(61 15 27 / 0.1) 20%, rgb(61 15 27 / 0.94) 72%);
+}
+
+.ad > :not(img) {
+    position: relative;
+    z-index: 1;
+}
+
+.ad .ad-label {
+    align-self: flex-start;
+    margin: 0.75rem;
+    margin-bottom: auto;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    color: var(--ink);
+    background-color: var(--ivory);
+}
+
+.ad .ad-title {
+    padding: 0 1rem;
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ad .ad-text {
+    padding: 0.5rem 1rem 1.125rem;
+    font-size: 0.875rem;
+}
+
+.ad a {
+    color: #ffffff;
+}
+
+.ad-tall {
+    min-height: 29rem;
+}
+
+.ad-wide {
+    min-height: 15rem;
+    margin-top: var(--gap);
+}
+
+/* 8. Сетка новостей: одинаковые карточки */
+.news {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
 .news-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: var(--gap);
 }
 
 .news-card {
     display: flex;
     flex-direction: column;
-    padding: 1rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    padding: 0.5rem;
+    background-color: var(--paper);
     border-radius: var(--radius);
     scroll-margin-top: 1rem;
 }
 
-/* Карточка, к которой привела ссылка из меню */
-.news-card:target {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent);
-}
-
-.news-card img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-}
-
-.news-card .meta {
-    margin-top: auto;     /* дата и ссылка прижаты к низу */
-    margin-bottom: 0.25rem;
-}
-
-.news-card .card-action {
-    margin-bottom: 0;
-    font-size: 1rem;
-}
-
-.photo-credits {
-    margin-top: 1.5rem;
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-}
-
-/* 7. Страница статьи */
-.article-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    gap: 3rem;
+/* Когда новость раскрыта, соседние карточки не растягиваются */
+.news-grid:has(details[open]) {
     align-items: start;
 }
 
+.news-card:target {
+    box-shadow: 0 0 0 3px var(--wine);
+}
+
+.news-card img {
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+}
+
+.news-card .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 0.75rem 0.75rem;
+}
+
+.news-card .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 0.625rem;
+}
+
+.news-card h3 {
+    margin-bottom: 0.625rem;
+    font-size: 1.375rem;
+}
+
+.news-card .button,
+.news-card details {
+    margin-top: auto;
+}
+
+.news-card h3 + p {
+    margin-bottom: 1rem;
+}
+
+/* Раскрывающийся текст работает без JavaScript */
+summary {
+    display: inline-block;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--burgundy);
+    border-radius: var(--radius);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:hover,
+details[open] > summary {
+    color: #ffffff;
+    background-color: var(--burgundy);
+}
+
+details p {
+    margin-top: 0.875rem;
+}
+
+/* 9. Календарь кутюра */
+.calendar {
+    color: #ffffff;
+    background-color: var(--burgundy);
+}
+
+.calendar .container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.calendar .photo {
+    position: relative;
+    min-height: 28rem;
+}
+
+.calendar .photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-position: 50% 12%;
+}
+
+.calendar-body {
+    align-self: center;
+    padding: 2.5rem 0 2.5rem 2.5rem;
+}
+
+.calendar .intro {
+    max-width: 60ch;
+    margin-bottom: 1.25rem;
+}
+
+.calendar a {
+    color: #ffffff;
+}
+
+.calendar .credit {
+    color: var(--rose);
+}
+
+.dates li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
+}
+
+.dates time,
+.dates b {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--rose);
+}
+
+/* 10. Казахстан и история */
+.local {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem;
+    padding-top: 1.5rem;
+    padding-bottom: 3.5rem;
+}
+
+.story-row {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 1rem;
+}
+
+.section-title + .story-row {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.story-row img {
+    aspect-ratio: 4 / 5;
+}
+
+.story-row h3 {
+    margin: 0.25rem 0 0.625rem;
+    font-size: 1.5rem;
+}
+
+.story-row p + p,
+.history p + p {
+    margin-top: 0.75rem;
+}
+
+.history {
+    align-self: start;
+    padding: 1.75rem;
+    background-color: var(--paper);
+    border-radius: var(--radius);
+    scroll-margin-top: 1rem;
+}
+
+.history img {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.25rem;
+}
+
+.history h3 {
+    margin: 1rem 0 0.75rem;
+    font-size: 1.75rem;
+}
+
+/* 11. Страница статьи */
+.article-layout {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr) 17rem;
+    gap: 2.5rem;
+    align-items: start;
+    padding-top: 2rem;
+    padding-bottom: 3.5rem;
+}
+
+.article-layout > .left {
+    order: -1;
+}
+
+.article-header {
+    display: grid;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
 .article-header h1 {
-    font-size: 2.75rem;   /* 44px */
+    font-size: clamp(2.125rem, 4vw, 3rem);  /* 34–48px */
+    line-height: 1.1;
 }
 
 .subtitle {
     font-size: 1.25rem;
-    color: var(--text-secondary);
+    line-height: 1.45;
+    color: var(--grey);
 }
 
 .article-hero img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius);
+    aspect-ratio: 16 / 10;
 }
 
 .article-content {
-    max-width: 75ch;
-    margin: 0 auto;
-    font-size: 1.125rem;  /* 18px */
-    line-height: 1.7;
+    max-width: 68ch;
+    margin: 1.75rem auto 0;
+    font-size: 1.125rem;   /* 18px */
+    line-height: 1.75;
+}
+
+.article-content > * + * {
+    margin-top: 1.25rem;
 }
 
 .article-content h2 {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
+    font-size: 1.75rem;
 }
 
-.article-content li {
-    margin-bottom: 0.5rem;
+.article-content .lead {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    line-height: 1.5;
+}
+
+.article-content > ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.article-content figure {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.article-content figcaption {
+    line-height: 1.45;
 }
 
 blockquote {
-    margin: 1.75rem 0;
-    padding: 1rem 1.5rem;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.25rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    padding: 1.75rem;
+    font-family: var(--serif);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+    background-color: var(--burgundy);
+}
+
+/* Диаграмма на чистом CSS: ширина полосы берётся из --v */
+.chart {
+    padding: 1.5rem;
+    background-color: var(--paper);
     border-radius: var(--radius);
 }
 
-blockquote p {
-    margin: 0;
+.chart h3 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
 }
 
-/* 8. Подвал */
-.site-footer {
-    padding: 2rem 0;
+.chart li {
+    margin-bottom: 0.875rem;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.chart b {
+    display: block;
+    width: var(--v);
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    text-align: right;
     color: #ffffff;
-    background-color: var(--primary);
+    background-color: var(--wine);
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-top: 2px solid var(--burgundy);
+    border-bottom: 1px solid var(--line);
+}
+
+.figures dt {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--burgundy);
+}
+
+.figures dd {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.left .ad,
+.right .ad {
+    margin-top: 2rem;
+}
+
+/* Боковые колонки статьи тянутся на всю высоту текста,
+   последняя реклама остаётся на экране при прокрутке */
+.article-layout > aside {
+    align-self: stretch;
+}
+
+.article-layout > aside > .ad:last-child {
+    position: sticky;
+    top: 1rem;
+}
+
+.teaser {
+    margin-top: 2rem;
+}
+
+.teaser img {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.75rem;
+}
+
+.right .teaser img {
+    aspect-ratio: 4 / 3;
+}
+
+.teaser h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.teaser h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.teaser h3 a:hover {
+    color: var(--wine);
+    text-decoration: underline;
+}
+
+.teaser p {
+    font-size: 0.9375rem;
+}
+
+.dates-box {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    color: #ffffff;
+    background-color: var(--burgundy);
+    border-radius: var(--radius);
+}
+
+.dates-box h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.dates-box .dates li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+}
+
+.dates-box a {
+    color: #ffffff;
+}
+
+.dates-box :focus-visible {
+    outline-color: var(--rose);
+}
+
+/* 12. Подвал */
+.site-footer {
+    padding: 3rem 0 2rem;
+    color: var(--ivory);
+    background-color: var(--burgundy-dark);
 }
 
 .site-footer .container {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: 2rem 3rem;
 }
 
 .site-footer h2 {
+    margin-bottom: 0.75rem;
     font-size: 1.5rem;
-    color: #ffffff;
 }
 
-.site-footer p {
-    margin-bottom: 0.5rem;
+.site-footer .footer-logo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.site-footer p + p,
+.site-footer li + li {
+    margin-top: 0.5rem;
+}
+
+.site-footer p,
+.site-footer li {
     font-size: 0.9375rem;
 }
 
 .site-footer a {
-    color: var(--accent-light);
+    color: var(--rose);
 }
 
-/* 9. Планшет: две колонки карточек */
-@media (max-width: 900px) {
-    .top-layout,
-    .article-layout {
-        grid-template-columns: minmax(0, 1fr);
+.footer-note {
+    margin-top: 1rem;
+    max-width: 46ch;
+}
+
+/* 13. Ноутбук */
+@media (max-width: 1100px) {
+    .front {
+        grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+
+    .front > .left {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .front > .left,
+    .article-layout > .left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 2rem;
+    }
+
+    .left .ad {
+        min-height: 18rem;
+        margin-top: 0;
+    }
+
+    .left .teaser {
+        margin-top: 0;
+    }
+
+    .left .teaser img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .article-layout > .left > .ad:last-child {
+        position: relative;
+        top: 0;
+    }
+
+    .article-layout {
+        grid-template-columns: minmax(0, 1fr) 16rem;
+    }
+
+    .article-layout > .left {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+}
+
+/* 14. Планшет: две колонки карточек */
+@media (max-width: 900px) {
+    .front,
+    .article-layout,
+    .calendar .container,
+    .local {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .news-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .calendar-body {
+        padding: 2rem 0;
+    }
+
+    .site-footer .container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
 }
 
-/* 10. Смартфон: одна колонка */
+/* 15. Смартфон: одна колонка */
 @media (max-width: 600px) {
     .container {
-        padding: 0 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
-    main.container {
-        padding-top: 1.5rem;
-        padding-bottom: 2.5rem;
+    .site-nav .container {
+        justify-content: flex-start;
+        gap: 0 1.25rem;
     }
 
-    .logo {
-        font-size: 1.75rem;
-    }
-
-    .site-nav a {
-        font-size: 0.9375rem;
-    }
-
-    .article-header h1,
-    .featured h2 {
-        font-size: 1.875rem;
-    }
-
-    .article-content {
-        font-size: 1.0625rem;
-    }
-
+    .lead-story .cover,
+    .duo,
     .news-grid,
+    .front > .left,
+    .article-layout > .left,
     .site-footer .container {
         grid-template-columns: minmax(0, 1fr);
     }
+
+    .lead-story .cover img {
+        order: -1;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+
+    .lead-story h2 {
+        margin-top: 0;
+    }
+
+    .dates li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+
+    .story-row {
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .story-row h3 {
+        font-size: 1.25rem;
+    }
+
+    .article-content {
+        font-size: 1.0625rem;  /* 17px */
+    }
+
+    .article-content .lead,
+    .subtitle {
+        font-size: 1.1875rem;
+    }
+
+    blockquote {
+        padding: 1.25rem;
+        font-size: 1.375rem;
+    }
+
+    .figures {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
 }
 
-/* Уважаем системную настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

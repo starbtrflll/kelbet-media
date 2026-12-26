@@ -3,128 +3,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KELBET MEDIA: красота, здоровье и цифровая жизнь</title>
-    <meta name="description" content="KELBET MEDIA проверяет тренды соцсетей о красоте, здоровье, культуре и технологиях.">
+    <title>KELBET MEDIA: мода и стиль в Казахстане и мире</title>
+    <meta name="description" content="KELBET MEDIA: новости и аналитика моды, кутюр, тренды и дизайнеры Казахстана.">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <a class="skip-link" href="#content">Перейти к содержанию</a>
 
-    <header class="site-header">
-        <div class="container">
-            <h1 class="logo">KELBET MEDIA</h1>
-            <nav class="site-nav" aria-label="Основная навигация">
-                <a href="index.html" aria-current="page">Главная</a>
-                <a href="index.html#beauty">Красота</a>
-                <a href="index.html#health">Здоровье</a>
-                <a href="index.html#society">Соцсети</a>
-                <a href="index.html#culture">Культура</a>
-                <a href="index.html#technology">Технологии</a>
-            </nav>
+    <header>
+        <div class="topbar">
+            <div class="container">
+                <p>Суббота, <time datetime="2026-12-26">26 декабря 2026</time></p>
+                <p>Мода и стиль в Казахстане и мире. <a href="https://www.instagram.com/kelbet_media/">KELBET MEDIA в Instagram</a></p>
+            </div>
         </div>
+        <h1 class="logo">KELBET MEDIA</h1>
+        <nav class="site-nav" aria-label="Основная навигация">
+            <div class="container">
+                <a href="index.html" aria-current="page">Главная</a>
+                <a href="article1.html">Аналитика</a>
+                <a href="index.html#news">Новости</a>
+                <a href="index.html#couture">Кутюр</a>
+                <a href="index.html#kazakhstan">Казахстан</a>
+                <a href="index.html#history">История</a>
+            </div>
+        </nav>
     </header>
 
-    <main class="container" id="content">
-        <div class="top-layout">
-            <!-- Главный материал -->
-            <article class="featured">
-                <figure>
-                    <img src="images/hero.jpg" width="1280" height="720" alt="Женщина растягивается на коврике, рядом стоят бутылка воды и гантель">
-                    <figcaption>После обычной тренировки чаще всего достаточно воды. Фото (обрезано): <a href="https://commons.wikimedia.org/wiki/File:Woman_stretching_on_yoga_mat_near_dumbbell_and_water_bottle.jpg">Shixart1985, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
-                </figure>
-                <p class="category">Здоровье</p>
-                <h2>Электролиты: кому они нужны, а кому хватит воды</h2>
-                <p class="lead">Блогеры смешивают «воду дня» из минеральных добавок. Разбираемся, что из этого нужно организму, а что продаёт красивая картинка.</p>
-                <p class="meta"><time datetime="2026-12-24">24 декабря 2026</time></p>
-                <p><a href="article2.html">Читать полную статью об электролитах</a></p>
-            </article>
+    <main id="content">
+        <div class="container front">
+            <aside class="left" aria-label="Популярное и реклама">
+                <section>
+                <h2 class="block-title">Читают сейчас</h2>
+                <ol class="rank">
+                    <li><a href="article1.html">Рука против алгоритма</a></li>
+                    <li><a href="article2.html">Versace снова в кутюре</a></li>
+                    <li><a href="index.html#asos">У неё есть рост и размеры. Её самой нет</a></li>
+                    <li><a href="index.html#history">Казахская муза Диора</a></li>
+                    <li><a href="index.html#andzhi">Платье из Казахстана на премьере в Лондоне</a></li>
+                </ol>
+                </section>
+                <div class="ad ad-tall">
+                    <img src="images/ad-left.jpg" width="500" height="1000" alt="Женщина в чёрном среди белых цветов на тёмной воде" loading="lazy">
+                    <p class="ad-label">Реклама</p>
+                    <p class="ad-title">Здесь может быть ваш бренд</p>
+                    <p class="ad-text">Место для партнёров KELBET MEDIA. <a href="mailto:editor@example.com">Написать в отдел рекламы</a></p>
+                </div>
+            </aside>
 
-            <!-- Дополнительная информация -->
-            <aside class="sidebar" aria-labelledby="aside-title">
-                <h2 id="aside-title">Коротко</h2>
-                <ul>
-                    <li>Увлажняющий крем лучше наносить на влажную кожу: <a href="article1.html">что ещё советуют дерматологи</a>.</li>
-                    <li>Калий есть в бананах, картофеле и авокадо: <a href="article2.html#food">список продуктов с минералами</a>.</li>
-                </ul>
-                <h2>О KELBET MEDIA</h2>
-                <p>Мы проверяем тренды из соцсетей и рассказываем о них простыми словами. Наши читатели: студенты и молодые взрослые.</p>
+            <div class="center">
+                <!-- Главный материал -->
+                <article class="lead-story">
+                    <div class="cover">
+                        <div>
+                            <p class="category">Аналитика</p>
+                            <h2>Рука против алгоритма: почему люкс снова продаёт ручную работу</h2>
+                            <p>Dior оправдывается за шесть пальцев, Prada хвастается карандашом, Hermès открывает ателье. Разбираемся, что на самом деле покупают в эпоху ИИ.</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time>, 6 минут чтения</p>
+                            <a class="button" href="article1.html">Читать анализ</a>
+                        </div>
+                        <img src="images/hero.jpg" width="700" height="1000" alt="Руки портнихи с иголками, ножницами и розовым тюлем">
+                    </div>
+                </article>
+
+                <div class="duo">
+                    <article id="gucci">
+                        <img src="images/gucci.jpg" width="900" height="600" alt="Модель в жёлтом платье на светлом подиуме" loading="lazy">
+                        <p class="category">Бизнес</p>
+                        <h3>Глава Kering извинился перед сотрудниками Gucci</h3>
+                        <p>На встрече в Милане Лука де Мео назвал итальянских сотрудников Gucci <a href="https://puck.news/fashion/2026/12/guccis-motivational-speaker-and-a-holiday-spanx-appeal">«самыми подавленными из всех»</a>. Слова попали в прессу, и он <a href="https://www.open.online/2026/12/21/de-meo-dietrofront-dipendenti-gucci-depressi-lettera/">написал им письмо</a>. В Kering говорят, что никого не винили.</p>
+                    </article>
+                    <article>
+                        <img src="images/history.jpg" width="1000" height="667" alt="Угловое здание Dior на авеню Монтень с праздничной подсветкой" loading="lazy">
+                        <p class="category">История</p>
+                        <h3><a href="#history">Она пришла за компанию и получила контракт Dior</a></h3>
+                        <p>Алла Ильчун, дочь казаха из Верного, стала одной из главных моделей парижского дома.</p>
+                    </article>
+                </div>
+            </div>
+
+            <aside class="right" aria-label="Коротко о главном">
+                <section class="headlines">
+                    <h2 class="block-title">Главное за месяц</h2>
+                    <ul>
+                    <li>
+                        <img src="images/news2.jpg" width="1280" height="800" alt="Золотое кольчужное платье с массивным поясом-цепью на манекене" loading="lazy">
+                        <div>
+                            <h3><a href="article2.html">Versace возвращается на неделю кутюра</a></h3>
+                            <p class="category">Новости</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3><a href="index.html#zendaya">Платье пришло с охранником</a></h3>
+                            <p class="category">Красная дорожка</p>
+                        </div>
+                        <img src="images/news4.jpg" width="960" height="540" alt="Зендея в бежевом жакете смеётся и протягивает руки к поклонникам" loading="lazy">
+                    </li>
+                    <li>
+                        <div>
+                            <h3><a href="index.html#levis">Самые дорогие «обычные» джинсы</a></h3>
+                            <p class="category">Коллаборация</p>
+                        </div>
+                        <img src="images/news5.jpg" width="960" height="540" alt="Человек в синих джинсах и бежевых ботинках сидит среди осенних листьев" loading="lazy">
+                    </li>
+                    <li>
+                        <div>
+                            <h3><a href="index.html#aqua">Aqua Splash: цвет 2027 года</a></h3>
+                            <p class="category">Тренды</p>
+                        </div>
+                        <img src="images/news6.jpg" width="960" height="540" alt="Бирюзовая корзина с катушками цветных ниток" loading="lazy">
+                    </li>
+                    <li>
+                        <div>
+                            <h3><a href="index.html#zerleu">Золотая нить Айжан Абдубаит</a></h3>
+                            <p class="category">Казахстан</p>
+                        </div>
+                        <img src="images/zerleu.jpg" width="700" height="875" alt="Синий и красный чапаны с золотым казахским орнаментом" loading="lazy">
+                    </li>
+                    </ul>
+                </section>
+                <div class="ad ad-wide">
+                    <img src="images/ad-right.jpg" width="800" height="560" alt="Белые кружевные платья на вешалке" loading="lazy">
+                    <p class="ad-label">Реклама</p>
+                    <p class="ad-title">Ваш показ увидят здесь</p>
+                    <p class="ad-text">Размещение для локальных брендов. <a href="mailto:editor@example.com">Обсудить размещение</a></p>
+                </div>
             </aside>
         </div>
 
-        <section aria-labelledby="news-title">
-            <h2 id="news-title">Последние материалы</h2>
+        <!-- Календарь кутюра -->
+        <section class="calendar" id="couture" aria-labelledby="couture-title">
+            <div class="container">
+                <div class="photo">
+                    <img src="images/calendar.jpg" width="900" height="1100" alt="Модель в чёрном костюме идёт по подиуму на Неделе моды в Париже" loading="lazy">
+                </div>
+                <div class="calendar-body">
+                    <h2 class="section-title" id="couture-title">Париж, январь: что смотреть</h2>
+                    <p class="intro">За десять дней в городе пройдут мужские показы и кутюр. Вот даты, ради которых стоит открыть трансляции.</p>
+                    <ul class="dates">
+                        <li><b>19–24 января</b><p>Неделя мужской моды. Грейс Уэйлс Боннер впервые показывает мужскую линию Hermès.</p></li>
+                        <li><b>25–28 января</b><p>Неделя высокой моды, коллекции весна-лето 2027.</p></li>
+                        <li><b>Дата позже</b><p>Atelier Versace и Питер Мюлье. <a href="article2.html">Подробнее о возвращении Versace</a></p></li>
+                        <li><b>27 января</b><p>Первый кутюр в истории Hermès, <a href="https://pursuitist.com/hermes-haute-couture-debut-paris-2027/">по данным Pursuitist</a>. Коллекцию готовит Надеж Ване.</p></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Шесть карточек новостей -->
+        <section class="container news" id="news" aria-labelledby="news-title">
+            <h2 class="section-title" id="news-title">Последние новости</h2>
             <div class="news-grid">
-                <article class="news-card" id="beauty">
-                    <img src="images/news1.jpg" width="1280" height="720" alt="Руки держат открытую баночку крема, на пальце немного крема">
-                    <p class="category">Красота</p>
-                    <h3>Один крем на весь день: что обещает Bioderma Hydrabio</h3>
-                    <p>Разбираем состав популярного увлажняющего крема и отделяем обещания бренда от советов дерматологов.</p>
-                    <p class="meta"><time datetime="2026-12-24">24 декабря 2026</time></p>
-                    <p class="card-action"><a href="article1.html">Читать разбор крема Hydrabio</a></p>
+                <article class="news-card" id="analytics">
+                    <img src="images/news1.jpg" width="1200" height="800" alt="Пяльцы с незаконченной вышивкой, рисунок намечен голубым контуром" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Аналитика</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>Рука против алгоритма: почему люкс снова продаёт ручную работу</h3>
+                        <p>Dior оправдывается за шесть пальцев, Prada хвастается карандашом, Hermès открывает ателье. Разбираемся, что на самом деле покупают в эпоху ИИ.</p>
+                        <a class="button" href="article1.html">Читать анализ об ИИ и люксе</a>
+                    </div>
                 </article>
-                <article class="news-card" id="health">
-                    <img src="images/news2.jpg" width="1280" height="720" alt="Человек сидит на коврике для йоги, рядом розовая бутылка для воды">
-                    <p class="category">Здоровье</p>
-                    <h3>Электролиты: кому они нужны, а кому хватит воды</h3>
-                    <p>«Вода дня» с добавками стала трендом соцсетей. Объясняем, когда минералы полезны, а когда это маркетинг.</p>
-                    <p class="meta"><time datetime="2026-12-24">24 декабря 2026</time></p>
-                    <p class="card-action"><a href="article2.html">Читать статью об электролитах</a></p>
+                <article class="news-card" id="versace">
+                    <img src="images/news2.jpg" width="1280" height="800" alt="Золотое кольчужное платье с массивным поясом-цепью на манекене" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Новости</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>Versace возвращается на неделю кутюра впервые за десять лет</h3>
+                        <p>Первую кутюрную коллекцию для дома покажет Питер Мюлье. Париж увидит её в конце января.</p>
+                        <a class="button" href="article2.html">Читать новость о Versace</a>
+                    </div>
                 </article>
-                <article class="news-card" id="society">
-                    <img src="images/news3.jpg" width="1280" height="720" alt="Рука со смартфоном снимает закатное небо">
-                    <p class="category">Соцсети</p>
-                    <h3>Как проверить совет блогера о здоровье</h3>
-                    <p>Памятка читателю: где искать первоисточник и как распознать рекламу в личном блоге.</p>
-                    <p class="meta">Анонс от <time datetime="2026-12-24">24 декабря 2026</time></p>
+                <article class="news-card" id="asos">
+                    <img src="images/news3.jpg" width="960" height="540" alt="Пиджак на манекене без головы за стеклом витрины" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Технологии</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>У неё есть рост и размеры. Её самой нет</h3>
+                        <p>ASOS показывал покупателям сгенерированных моделей и не предупреждал об этом.</p>
+                        <details>
+                            <summary>Читать про ASOS</summary>
+                            <p>Расследование The Guardian вышло 19 декабря. Возле снимков стояли рост и размеры, как у живых моделей, но людей на них не существует. Модельные агентства Великобритании требуют обязательной маркировки и говорят, что теряют заказы.</p>
+                            <p>ASOS <a href="https://www.resultsense.com/news/2026-12-21-asos-ai-generated-models-disclosure/">отвечает</a>, что сочетает живых и сгенерированных моделей, каждую вещь по-прежнему фотографирует, а снимки проверяют сотрудники. Главный вопрос покупателя остаётся: как поймёшь, сядет ли платье, если его никто не надевал?</p>
+                        </details>
+                    </div>
                 </article>
-                <article class="news-card" id="culture">
-                    <img src="images/news4.jpg" width="1280" height="720" alt="Высокий светлый зал музея с изогнутым пандусом и стеклянным потолком">
-                    <p class="category">Культура</p>
-                    <h3>Музей без спешки: как смотреть выставку и не устать</h3>
-                    <p>Собираем советы для тех, кто хочет увидеть меньше, но запомнить больше.</p>
-                    <p class="meta">Анонс от <time datetime="2026-12-24">24 декабря 2026</time></p>
+                <article class="news-card" id="zendaya">
+                    <img src="images/news4.jpg" width="960" height="540" alt="Зендея в бежевом жакете смеётся и протягивает руки к поклонникам" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Красная дорожка</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>Платье пришло с охранником</h3>
+                        <p>Зендея надела архивный McQueen минут на десять. С нарядом приехала целая команда.</p>
+                        <details>
+                            <summary>Читать про Зендею</summary>
+                            <p>9 декабря на лондонской премьере третьей «Дюны» актриса вышла в финальном образе показа Plato’s Atlantis и в знаменитых туфлях-«броненосцах». <a href="https://www.wmagazine.com/fashion/zendaya-dune-part-3-premiere-platos-atlantis-alexander-mcqueen">Вещь из архива</a> сопровождали охранник и три сотрудницы. На снимке актриса двумя днями раньше, на встрече с поклонниками в Париже.</p>
+                            <p>По словам стилиста Ло Роуча, сначала в доме считали, что таким нарядам место только в музее. Спор о том, носить архив или хранить, этот выход не закрыл, а начал заново.</p>
+                        </details>
+                    </div>
                 </article>
-                <article class="news-card" id="technology">
-                    <img src="images/news5.jpg" width="1280" height="720" alt="Молодой человек в джинсовой куртке с наушниками на шее">
-                    <p class="category">Технологии</p>
-                    <h3>Наушники каждый день: как слушать музыку безопасно</h3>
-                    <p>Готовим материал о громкости, перерывах и настройках телефона, которые берегут слух.</p>
-                    <p class="meta">Анонс от <time datetime="2026-12-24">24 декабря 2026</time></p>
+                <article class="news-card" id="levis">
+                    <img src="images/news5.jpg" width="960" height="540" alt="Человек в синих джинсах и бежевых ботинках сидит среди осенних листьев" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Коллаборация</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>Самые дорогие «обычные» джинсы</h3>
+                        <p>Saint Laurent и Levi’s переделали модель 501. Искать её в магазинах Levi’s бесполезно.</p>
+                        <details>
+                            <summary>Читать про джинсы</summary>
+                            <p>За основу взяли пару 1970 года из архива Levi’s. Совместный проект <a href="https://hypebeast.com/2026/12/levis-saint-laurent-collab-confirmed-michelle-gass-bof-voices">подтвердила глава компании Мишель Гасс</a> 2 декабря. Варианта три, продаются они только в бутиках Saint Laurent, их около пятидесяти на весь мир.</p>
+                            <p>Американские издания называют цену 950 долларов. За что платим: за крой, за ярлык или за право сказать «это Saint Laurent»?</p>
+                        </details>
+                    </div>
                 </article>
-                <article class="news-card" id="food">
-                    <img src="images/news6.jpg" width="1280" height="720" alt="Тарелка салата с овощами, яйцом и орехами на белом столе">
-                    <p class="category">Здоровье</p>
-                    <h3>Минералы из тарелки: собираем простой обед</h3>
-                    <p>Какие обычные продукты содержат калий, магний и кальций и как сочетать их в одном блюде.</p>
-                    <p class="meta">Анонс от <time datetime="2026-12-24">24 декабря 2026</time></p>
+                <article class="news-card" id="aqua">
+                    <img src="images/news6.jpg" width="960" height="540" alt="Бирюзовая корзина с катушками цветных ниток" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <p class="category">Тренды</p>
+                            <p class="meta"><time datetime="2026-12-26">26 декабря 2026</time></p>
+                        </div>
+                        <h3>Aqua Splash: цвет 2027 года</h3>
+                        <p>После облачно-белого Pantone выбрал оттенок морской воды.</p>
+                        <details>
+                            <summary>Читать про цвет года</summary>
+                            <p>Институт Pantone <a href="https://www.dezeen.com/?p=2390397">объявил выбор 1 декабря</a>. Aqua Splash, номер 14-4812, лежит между голубым и зелёным. В институте говорят, что он помогает собраться в мире, где слишком много экранов.</p>
+                            <p>Год назад цветом 2026 года стал почти белый Cloud Dancer, так что поворот резкий. Проще всего начать с одной вещи: платка, сумки или серёг.</p>
+                        </details>
+                    </div>
                 </article>
             </div>
-            <p class="photo-credits">Фото в карточках (обрезаны): крем: <a href="https://commons.wikimedia.org/wiki/File:Person_applies_cream_for_skin_from_a_jar_closeup.jpg">Shixart1985, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;
-                бутылка воды: <a href="https://commons.wikimedia.org/wiki/File:Woman_sitting_on_a_yoga_mat_and_stretching._Pink_plastic_water_bottle_next_to_her.jpg">Shixart1985, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;
-                смартфон: <a href="https://commons.wikimedia.org/wiki/File:Phone_(Unsplash).jpg">Jenu Prasad, Wikimedia Commons</a>, CC0;
-                музей: <a href="https://commons.wikimedia.org/wiki/File:Museum_ramp_(Unsplash).jpg">Steven Spassov, Wikimedia Commons</a>, CC0;
-                наушники: <a href="https://commons.wikimedia.org/wiki/File:Music_Headphones_(Unsplash).jpg">Angello Lopez, Wikimedia Commons</a>, CC0;
-                салат: <a href="https://commons.wikimedia.org/wiki/File:Salad_Bowl_(Unsplash).jpg">Henrique Félix, Wikimedia Commons</a>, CC0.</p>
         </section>
+
+        <div class="container local">
+            <section id="kazakhstan" aria-labelledby="kz-title">
+                <h2 class="section-title" id="kz-title">Казахстан</h2>
+                <article class="story-row" id="andzhi">
+                    <img src="images/andzhi.jpg" width="700" height="875" alt="Кружевной подол голубого платья рядом с атласной юбкой" loading="lazy">
+                    <div>
+                        <p class="category">Дизайнеры</p>
+                        <h3>Платье из Казахстана на премьере «Голодных игр»</h3>
+                        <p>Дизайнер Andzhi работает с апсайклингом: шьёт новое из старого. В октябре <a href="https://marieclaire.kz/moda/plate-kazakhstanskoi-dizainerki-andzhi-debyutirovalo-na-premere-golodnykh-igr-v-londone/">её платье вышло на красную дорожку в Лондоне</a>, его надела британская блогерка Ами Шарлиз.</p>
+                        <p>Силуэт «русалка», винтажное кружево, цветочная вышивка и зелёная шнуровка, похожая на лианы. По рассказу дизайнера для Tatler, на всё ушли сутки, а в Лондон платье отвезла подруга.</p>
+                    </div>
+                </article>
+                <article class="story-row" id="zerleu">
+                    <img src="images/zerleu.jpg" width="700" height="875" alt="Синий и красный чапаны с золотым казахским орнаментом" loading="lazy">
+                    <div>
+                        <p class="category">Ремесло</p>
+                        <h3>Золотая нить Айжан Абдубаит</h3>
+                        <p>Зерлеу, казахское шитьё золотом, почти исчезло. Айжан Абдубаит <a href="https://www.inform.kz/ru/kollekciyu-zolotoshveynyh-chapanov-predstavili-v-almaty_a3193098">возрождает его с начала девяностых</a>: открыла мастерскую и обучила больше ста человек.</p>
+                        <p>Среди её работ реконструкция платья и камзола ханши Фатимы, в которых та была на коронации Николая I.</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="history" id="history" aria-labelledby="history-title">
+                <h2 class="block-title" id="history-title">История</h2>
+                <article>
+                    <img src="images/history.jpg" width="1000" height="667" alt="Угловое здание Dior на авеню Монтень с праздничной подсветкой" loading="lazy">
+                    <h3>Она пришла за компанию и получила контракт Dior</h3>
+                    <p>Париж, 1947 год. Алла Ильчун приходит на кастинг поддержать подругу. Кристиан Диор замечает её скулы и миндалевидные глаза и <a href="https://oninvest.com/article/kazahskaa-muza-diora-i-iva-sen-lorana-stepnoj-sled-v-vysokoj-mode">предлагает контракт ей</a>.</p>
+                    <p>Её отец, казах из Верного, работал на железной дороге в Харбине. В Париж она попала с матерью ещё ребёнком.</p>
+                    <p>После смерти Диора в 1957 году Алла работала с Ивом Сен-Лораном. Историк моды Александр Васильев считает, что стрелки пятидесятых пошли от разреза её глаз. В декабре 2026 года ей исполнилось бы сто лет.</p>
+                </article>
+            </section>
+        </div>
+
+        <p class="container credit">Фото на странице обрезаны и иллюстративны, если герой не назван. Авторы: <a href="https://commons.wikimedia.org/wiki/File:Seamstress_at_work_%28Unsplash%29.jpg">Kris Atomic / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Runway_show_pexels.jpg">Ahmad Ardity</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Averie_woodard_2016_%28Unsplash%29.jpg">Averie Woodard / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Wedding_dress_fashion_%28Unsplash%29.jpg">Charisse Kenion / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Needlepoint_%28Unsplash_fL5xqqoUVF0%29.jpg">Annie Spratt / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Gianni_Versace_-_Magna_Grecia_Tribute_05.jpg">Carlo Raso</a>, <a href="https://creativecommons.org/publicdomain/mark/1.0/">общественное достояние</a>; <a href="https://commons.wikimedia.org/wiki/File:Window_Shopping_%28Unsplash%29.jpg">Mike Wilson / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Zendaya_at_the_Dune_Part_Three_fan_event_in_Paris-01.jpg">Elyot Boudart</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fall_Fashion_%28Unsplash%29.jpg">freestocks.org / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Sewing_Supplies_%28Unsplash%29.jpg">Igor Ovsyannykov / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Alexander_McQueen_Fall_Winter_2018_%2851000376646%29.jpg">Christopher Macsurak</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Wedding_dress_dreaming_%28Unsplash%29.jpg">Anna Docking / Unsplash</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:History_of_Kazakhstan_in_Fashion_Design_2022.jpg">Daryabayev.n</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg">Frédéric Bisson</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
     </main>
 
 
     <footer class="site-footer">
         <div class="container">
+            <section class="footer-brand">
+                <h2 class="footer-logo">KELBET MEDIA</h2>
+                <p class="footer-note">Келбет по-казахски означает облик, красоту. Мы пишем о моде, которая что-то говорит о людях.</p>
+            </section>
             <section>
                 <h2>Контакты</h2>
-                <p>Редакция KELBET MEDIA</p>
                 <!-- Замените на свою почту -->
                 <p><a href="mailto:editor@example.com">editor@example.com</a></p>
+                <p><a href="https://www.instagram.com/kelbet_media/">Instagram @kelbet_media</a></p>
             </section>
             <section>
                 <h2>Редакционная политика</h2>
-                <p>Мы указываем источники и авторов фотографий. Тексты о здоровье не заменяют консультацию врача.</p>
-            </section>
-            <section>
-                <h2>О проекте</h2>
-                <p>Учебный сайт по курсу Web Design, программа Digital Journalism.</p>
-                <p><small>&copy; 2026 KELBET MEDIA</small></p>
+                <p>Ссылки на источники стоят прямо в тексте. Реклама всегда подписана.</p>
+                <p>Учебный проект. Тексты и код подготовлены с помощью ИИ, фотографии настоящие.</p>
+                <p>&copy; 2026 KELBET MEDIA</p>
             </section>
         </div>
     </footer>
